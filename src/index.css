@@ -1,0 +1,530 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Warm Obsidian & Emerald Editorial (Dark-Only) — Kontras Tinggi WCAG AA/AAA */
+  --color-canvas: #0d1114;
+  --color-surface: #151a1f;
+  --color-elevated: #1d242b;
+  --color-hover: #252e37;
+  --color-line: #27303a;
+  --color-line-strong: #394654;
+
+  /* Tinta & Tipografi */
+  --color-fg: #f2f4f7;
+  --color-muted: #a4b0bd;
+  --color-faint: #7c8a99;
+
+  /* Warna Institusional & Kategori (Tanpa Neon / AI Slop) */
+  --color-accent: #34d399;
+  --color-accent-strong: #10b981;
+  --color-accent-soft: rgb(16 185 129 / 0.14);
+  --color-on-accent: #052016;
+  --color-ink: #f2f4f7;
+  --color-cyan: #38bdf8;
+  --color-cyan-soft: rgb(56 189 248 / 0.14);
+  --color-violet: #c4b5fd;
+  --color-violet-soft: rgb(167 139 250 / 0.16);
+
+  /* Status Semantik */
+  --color-ok: #4ade80;
+  --color-ok-soft: rgb(34 197 94 / 0.14);
+  --color-warn: #fbbf24;
+  --color-warn-soft: rgb(245 158 11 / 0.14);
+  --color-bad: #fb7185;
+  --color-bad-soft: rgb(244 63 94 / 0.15);
+
+  --animate-fade-in: fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  accent-color: #34d399;
+  --scrollbar-thumb: #394654;
+  --scrollbar-track: transparent;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Warm Alabaster & Forest Emerald Editorial (Mode Terang) — Kontras Tinggi WCAG AA/AAA */
+:root[data-theme='light'] {
+  color-scheme: light;
+  accent-color: #059669;
+  --scrollbar-thumb: #c5cfc7;
+  --scrollbar-track: transparent;
+
+  --color-canvas: #f6f7f5;
+  --color-surface: #ffffff;
+  --color-elevated: #eef1ee;
+  --color-hover: #e4e9e5;
+  --color-line: #dde3de;
+  --color-line-strong: #c5cfc7;
+
+  --color-fg: #11181c;
+  --color-muted: #4b5863;
+  --color-faint: #677581;
+
+  --color-accent: #059669;
+  --color-accent-strong: #047857;
+  --color-accent-soft: rgb(5 150 105 / 0.11);
+  --color-on-accent: #ffffff;
+  --color-ink: #11181c;
+  --color-cyan: #0284c7;
+  --color-cyan-soft: rgb(2 132 199 / 0.11);
+  --color-violet: #6d28d9;
+  --color-violet-soft: rgb(109 40 217 / 0.11);
+
+  --color-ok: #15803d;
+  --color-ok-soft: rgb(21 128 61 / 0.11);
+  --color-warn: #b45309;
+  --color-warn-soft: rgb(217 119 6 / 0.12);
+  --color-bad: #be123c;
+  --color-bad-soft: rgb(225 29 72 / 0.11);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgb(52 211 153 / 0.25);
+  color: #f2f4f7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> */
+dialog {
+  color: var(--color-fg);
+}
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgb(5 8 11 / 0.76);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.035),
+      0 12px 30px -16px rgb(0 0 0 / 0.65);
+  }
+
+  .card-interactive {
+    @apply rounded-2xl border border-line bg-surface transition-all duration-150 hover:border-line-strong hover:bg-elevated/60;
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.035),
+      0 12px 30px -16px rgb(0 0 0 / 0.65);
+  }
+  .card-interactive:hover {
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.06),
+      0 16px 36px -14px rgb(0 0 0 / 0.8);
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-emerald,
+  .btn-ghost,
+  .btn-quiet {
+    @apply inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 select-none disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply bg-[#f2f4f7] text-[#0d1114] font-bold shadow-xs hover:bg-white active:scale-[0.99];
+  }
+
+  .btn-emerald {
+    @apply bg-[#10b981] text-[#052016] font-bold shadow-xs hover:bg-[#34d399] active:scale-[0.99];
+  }
+
+  .btn-ghost {
+    @apply border border-line-strong bg-elevated/80 text-fg hover:border-fg/35 hover:bg-hover;
+  }
+
+  .btn-quiet {
+    @apply text-muted hover:bg-elevated hover:text-fg;
+  }
+
+  .input {
+    @apply w-full min-h-[46px] rounded-xl border border-line-strong bg-canvas/90 px-4 py-3 text-sm text-fg outline-none transition placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/20;
+  }
+
+  .label {
+    @apply text-[11px] font-bold tracking-wider text-faint uppercase;
+  }
+
+  /* Badge semantik (adaptif untuk light peserta & .admin-dark) */
+  .badge-tone-neutral {
+    border-color: var(--color-line-strong);
+    background-color: var(--color-elevated);
+    color: var(--color-muted);
+  }
+  .badge-tone-accent {
+    border-color: color-mix(in oklab, var(--color-accent) 28%, transparent);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+  .badge-tone-cyan {
+    border-color: color-mix(in oklab, var(--color-cyan) 28%, transparent);
+    background-color: var(--color-cyan-soft);
+    color: var(--color-cyan);
+  }
+  .badge-tone-violet {
+    border-color: color-mix(in oklab, var(--color-violet) 28%, transparent);
+    background-color: var(--color-violet-soft);
+    color: var(--color-violet);
+  }
+  .badge-tone-ok {
+    border-color: color-mix(in oklab, var(--color-ok) 30%, transparent);
+    background-color: var(--color-ok-soft);
+    color: var(--color-ok);
+  }
+  .badge-tone-warn {
+    border-color: color-mix(in oklab, var(--color-warn) 30%, transparent);
+    background-color: var(--color-warn-soft);
+    color: var(--color-warn);
+  }
+  .badge-tone-bad {
+    border-color: color-mix(in oklab, var(--color-bad) 30%, transparent);
+    background-color: var(--color-bad-soft);
+    color: var(--color-bad);
+  }
+
+  /* Branded Select — progressive enhancement via appearance: base-select */
+  .brand-select {
+    @apply min-h-[38px] max-w-full min-w-0 cursor-pointer truncate rounded-xl border border-line-strong bg-canvas/90 px-3.5 py-2 text-xs font-semibold text-fg outline-none transition hover:border-accent/60 hover:bg-elevated focus:border-accent focus:ring-3 focus:ring-accent/20;
+  }
+
+  .brand-select option {
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+  }
+}
+
+@supports (appearance: base-select) {
+  select.brand-select,
+  select.brand-select::picker(select) {
+    appearance: base-select;
+  }
+
+  select.brand-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  select.brand-select::picker-icon {
+    color: var(--color-faint);
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    transition: transform 180ms ease, color 150ms ease;
+  }
+
+  select.brand-select:open::picker-icon {
+    transform: rotate(180deg);
+    color: var(--color-accent);
+  }
+
+  select.brand-select::picker(select) {
+    max-width: min(calc(100vw - 2rem), 26rem);
+    max-height: min(60dvh, 22rem);
+    overflow-y: auto;
+    margin-block: 0.35rem;
+    padding: 0.35rem;
+    border-radius: 0.875rem;
+    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+    box-shadow: 0 20px 44px -12px rgb(0 0 0 / 0.72);
+  }
+
+  select.brand-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  select.brand-select option:hover,
+  select.brand-select option:focus-visible {
+    background-color: var(--color-elevated);
+    color: var(--color-fg);
+  }
+
+  select.brand-select option:checked {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  select.brand-select option:disabled {
+    color: var(--color-warn);
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+
+  select.brand-select option::checkmark {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+  }
+}
+
+.question-text {
+  white-space: pre-line;
+  line-height: 1.8;
+  color: var(--color-fg);
+}
+
+.figural-img {
+  background: #ffffff;
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Below-the-fold rendering optimization */
+.section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 520px;
+}
+
+/* Native <details> FAQ Accordion — ramah Find-in-Page & screen reader */
+.faq-accordion details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion details > summary .faq-chevron {
+  transform: rotate(-90deg);
+}
+
+.faq-accordion details[open] > summary .faq-chevron {
+  transform: rotate(0deg);
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details > summary .faq-chevron {
+    transition: transform 0.2s ease;
+  }
+
+  .faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.26s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ============================================================================
+ * PENYESUAIAN KOMPONEN MODE TERANG (:root[data-theme='light'])
+ * ========================================================================== */
+:root[data-theme='light'] ::selection {
+  background: rgb(5 150 105 / 0.18);
+  color: #11181c;
+}
+
+:root[data-theme='light'] dialog::backdrop {
+  background: rgb(17 24 28 / 0.45);
+}
+
+:root[data-theme='light'] .card {
+  box-shadow:
+    0 1px 2px 0 rgb(17 24 28 / 0.04),
+    0 8px 24px -12px rgb(17 24 28 / 0.08);
+}
+
+:root[data-theme='light'] .card-interactive {
+  box-shadow:
+    0 1px 2px 0 rgb(17 24 28 / 0.04),
+    0 8px 24px -12px rgb(17 24 28 / 0.08);
+}
+
+:root[data-theme='light'] .card-interactive:hover {
+  box-shadow:
+    0 2px 4px 0 rgb(17 24 28 / 0.06),
+    0 14px 30px -12px rgb(17 24 28 / 0.13);
+}
+
+:root[data-theme='light'] .btn-primary {
+  background-color: #11181c;
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .btn-primary:hover {
+  background-color: #1f2b32;
+}
+
+:root[data-theme='light'] .btn-emerald {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .btn-emerald:hover {
+  background-color: #047857;
+}
+
+:root[data-theme='light'] select.brand-select::picker(select) {
+  box-shadow: 0 16px 36px -12px rgb(17 24 28 / 0.18);
+}
+
+/* ============================================================================
+ * ISOLASI TEMA GELAP PANEL ADMIN (.admin-dark)
+ * Menjaga AdminPage.jsx & AdminCekFormasiTab.jsx 100% utuh sesuai tampilan asli.
+ * ========================================================================== */
+:root .admin-dark {
+  color-scheme: only dark;
+  --color-canvas: #070b14;
+  --color-surface: #0f172a;
+  --color-elevated: #172036;
+  --color-hover: #1e2942;
+  --color-line: #23304c;
+  --color-line-strong: #33466d;
+  --color-fg: #f8fafc;
+  --color-muted: #cbd5e1;
+  --color-faint: #94a3b8;
+  --color-accent: #818cf8;
+  --color-accent-strong: #6366f1;
+  --color-accent-soft: rgb(99 102 241 / 0.16);
+  --color-cyan: #38bdf8;
+  --color-cyan-soft: rgb(56 189 248 / 0.15);
+  --color-violet: #a78bfa;
+  --color-violet-soft: rgb(167 139 250 / 0.15);
+  --color-ok: #34d399;
+  --color-ok-soft: rgb(16 185 129 / 0.16);
+  --color-warn: #fbbf24;
+  --color-warn-soft: rgb(245 158 11 / 0.16);
+  --color-bad: #fb7185;
+  --color-bad-soft: rgb(244 63 94 / 0.16);
+  --scrollbar-thumb: #33466d;
+  accent-color: #6366f1;
+  color: var(--color-fg);
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(900px 520px at 10% -8%, rgb(99 102 241 / 0.18), transparent 62%),
+    radial-gradient(760px 480px at 92% 4%, rgb(6 182 212 / 0.13), transparent 58%),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.015) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+:root .admin-dark .card {
+  background-color: rgb(15 23 42 / 0.85);
+  border-color: rgb(35 48 76 / 0.9);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06),
+    0 14px 36px -14px rgb(2 6 23 / 0.75);
+}
+
+:root .admin-dark .card-interactive {
+  background-color: rgb(15 23 42 / 0.85);
+  border-color: rgb(35 48 76 / 0.9);
+}
+
+:root .admin-dark .btn-primary {
+  background-image: linear-gradient(to right, #6366f1, #6366f1, #0ea5e9);
+  color: #ffffff;
+}
+
+:root .admin-dark .btn-emerald {
+  background-image: linear-gradient(to right, #10b981, #14b8a6);
+  color: #020617;
+}
+
+:root .admin-dark .btn-ghost {
+  border-color: rgb(51 70 109 / 0.8);
+  background-color: rgb(23 32 54 / 0.9);
+  color: #f8fafc;
+}
+
+:root .admin-dark .btn-ghost:hover {
+  border-color: rgb(129 140 248 / 0.5);
+  background-color: #1e2942;
+}
+
+:root .admin-dark .input {
+  border-color: rgb(51 70 109 / 0.8);
+  background-color: rgb(7 11 20 / 0.8);
+  color: #f8fafc;
+}
+
+:root .admin-dark dialog::backdrop {
+  background: rgb(3 7 18 / 0.78);
+}

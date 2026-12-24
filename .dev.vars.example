@@ -1,0 +1,7 @@
+# Salin menjadi .dev.vars lalu isi sendiri (jangan di-commit)
+ADMIN_PASSWORD=
+ADMIN_PATH=
+SESSION_SECRET=
+MIDTRANS_SERVER_KEY=
+RESEND_API_KEY=
+BREVO_API_KEY=
