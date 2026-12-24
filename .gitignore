@@ -15,6 +15,7 @@ scripts/build-tiu-figural.mjs
 scripts/.tmp-cek-formasi-sql/
 public/google*.html
 *.md
+!/README.md
 *.pdf
 promo/
 Google Console/
